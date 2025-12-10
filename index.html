@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Random User Agent Generator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #eef3ff, #dfe7ff 35%, #c7d2fe);
+      padding: 24px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 960px;
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow:
+        0 18px 45px rgba(15, 23, 42, 0.18),
+        0 0 0 1px rgba(148, 163, 184, 0.25);
+      padding: 24px 24px 20px;
+    }
+
+    @media (min-width: 768px) {
+      .app {
+        padding: 28px 32px 24px;
+      }
+    }
+
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .title {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .title span.badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid rgba(56, 189, 248, 0.6);
+      font-weight: 600;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+
+    .subtitle span.highlight {
+      background: #eff6ff;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.8rem;
+      border: 1px dashed rgba(129, 140, 248, 0.7);
+      color: #4f46e5;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      font-size: 0.7rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f4f4ff;
+      color: #4c1d95;
+      border: 1px solid rgba(129, 140, 248, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .chip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    }
+
+    .hint {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    .logo-pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #e5e7eb;
+      font-size: 0.7rem;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.45);
+    }
+
+    .logo-pill-main {
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.68rem;
+    }
+
+    .logo-pill-sub {
+      font-size: 0.58rem;
+      color: #9ca3af;
+    }
+
+    .layout {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 900px) {
+      .layout {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+    }
+
+    .card {
+      background: #f8fafc;
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .card-title-pill {
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .card-subtitle {
+      font-size: 0.78rem;
+      color: #64748b;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .field {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #0f172a;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .label span.tip {
+      font-size: 0.65rem;
+      font-weight: 400;
+      color: #94a3b8;
+    }
+
+    select,
+    input[type="number"] {
+      width: 100%;
+      padding: 8px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      background: #ffffff;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.05s ease;
+    }
+
+    select:focus,
+    input[type="number"]:focus {
+      border-color: #4f46e5;
+      box-shadow: 0 0 0 1px rgba(79, 70, 229, 0.25);
+      transform: translateY(-1px);
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      height: 26px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.1s ease, box-shadow 0.15s ease, background 0.15s ease, opacity 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      color: #f9fafb;
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px rgba(37, 99, 235, 0.5);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+    }
+
+    .btn-ghost {
+      background: rgba(15, 23, 42, 0.02);
+      border: 1px dashed rgba(148, 163, 184, 0.8);
+      color: #475569;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.04);
+    }
+
+    .btn-icon {
+      font-size: 1.05rem;
+      line-height: 1;
+    }
+
+    .status {
+      font-size: 0.72rem;
+      color: #64748b;
+    }
+
+    .status span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-right: 4px;
+      background: radial-gradient(circle at 30% 30%, #bbf7d0, #22c55e);
+    }
+
+    .outputs-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .outputs-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at top left, rgba(129, 140, 248, 0.12), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(45, 212, 191, 0.16), transparent 55%);
+      opacity: 0.9;
+    }
+
+    .outputs-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .outputs-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .outputs-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.7rem;
+    }
+
+    .badge-soft {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-soft strong {
+      font-weight: 600;
+    }
+
+    .outputs-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    .btn-xs {
+      padding: 4px 9px;
+      font-size: 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-xs:hover {
+      background: #e5e7eb;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 260px;
+      max-height: 380px;
+      resize: vertical;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      padding: 10px 11px;
+      font-size: 0.78rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      background: rgba(15, 23, 42, 0.92);
+      color: #e5e7eb;
+      outline: none;
+      line-height: 1.5;
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.75);
+    }
+
+    textarea:focus {
+      border-color: #4ade80;
+      box-shadow:
+        inset 0 0 0 1px rgba(74, 222, 128, 0.7),
+        0 0 0 1px rgba(21, 128, 61, 0.4);
+    }
+
+    .footer {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: #94a3b8;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer span.strong {
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    .footer a {
+      color: #4f46e5;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .pill-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      background: #f9fafb;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill-icon {
+      font-size: 0.85rem;
+    }
+
+    .accent {
+      color: #4f46e5;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="title-wrap">
+        <div class="title">
+          Random User Agent Studio
+          <span class="badge">Client-side • No backend</span>
+        </div>
+        <p class="subtitle">
+          Android, iOS &amp; Windows এর জন্য realistic
+          <span class="highlight">UA generator</span> — সবকিছু চলে আপনার browser এর ভিতরেই।
+        </p>
+        <div class="chip-row">
+          <div class="chip"><span class="chip-dot"></span> Android brands: Samsung, Motorola, Google, OnePlus, Xiaomi, Sony, Vivo, OPPO, Infinix (2022–Latest)</div>
+          <div class="chip"><span class="chip-dot"></span> Smart rotate: Chrome / Firefox / Safari style latest builds</div>
+          <div class="chip"><span class="chip-dot"></span> Output: শুধু main User-Agent string প্রতি লাইনে</div>
+        </div>
+        <p class="hint">Tip: এই পেজটা শুধু <strong>index.html</strong> হিসেবেই আপলোড করলেই লাইভ হবে।</p>
+      </div>
+      <div class="logo-pill">
+        <div class="logo-pill-main">UA • Lab</div>
+        <div class="logo-pill-sub">Randomized fingerprints</div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- Controls -->
+      <section class="card" style="flex: 1.05;">
+        <div class="card-header">
+          <div>
+            <div class="card-title">
+              Generator controls
+              <span class="card-title-pill">Smart rotate</span>
+            </div>
+            <p class="card-subtitle">Platform, browser flavour এবং কতগুলো UA লাগবে সেট করুন। Output এ শুধু clean UA string পাবেন।</p>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label class="label" for="platform">
+              Platform
+              <span class="tip">(Android / iOS / Windows)</span>
+            </label>
+            <select id="platform">
+              <option value="any">Any (Mix)</option>
+              <option value="android">Android</option>
+              <option value="ios">iOS</option>
+              <option value="windows">Windows</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="label" for="browser">
+              Browser flavour
+              <span class="tip">Chrome / Firefox / Safari</span>
+            </label>
+            <select id="browser">
+              <option value="auto">Smart mix</option>
+              <option value="chrome">Chrome</option>
+              <option value="firefox">Firefox</option>
+              <option value="safari">Safari (iOS only)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="label" for="count">
+              কতগুলো UA লাগবে?
+              <span class="tip">(1–100)</span>
+            </label>
+            <input type="number" id="count" min="1" max="100" value="5" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="generateBtn" class="btn btn-primary">
+            <span class="btn-icon">⚡</span>
+            Generate UA list
+          </button>
+          <button id="clearBtn" class="btn btn-ghost">
+            <span class="btn-icon">🧹</span>
+            Clear output
+          </button>
+          <p class="status">
+            <span class="dot"></span>
+            সব UA client-side JavaScript দিয়ে generate হচ্ছে — কোনও server log হয় না।
+          </p>
+        </div>
+
+        <div style="margin-top: 12px;" class="pill-stack">
+          <div class="pill">
+            <span class="pill-icon">🤖</span>
+            <span>Android brand &amp; মডেল <span class="accent">2022–latest</span> রেঞ্জ থেকে mix হবে (Infinix NOTE 50 সহ)।</span>
+          </div>
+          <div class="pill">
+            <span class="pill-icon">🧬</span>
+            <span>Chrome / Firefox / Safari version গুলো <span class="accent">smart rotate</span> হবে (latest style range)।</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Output -->
+      <section class="card outputs-card" style="flex: 1.1;">
+        <div class="outputs-inner">
+          <div class="outputs-header">
+            <div>
+              <div class="card-title">
+                Generated user agents
+              </div>
+              <p class="card-subtitle">নীচের textarea থেকে শুধু UA string গুলো কপি করে ব্যবহার করুন।</p>
+            </div>
+            <div class="outputs-actions">
+              <button id="copyAllBtn" class="btn-xs">
+                <span>📋</span>
+                Copy all
+              </button>
+              <button id="copyJsonBtn" class="btn-xs">
+                <span>🧾</span>
+                Copy as JSON
+              </button>
+            </div>
+          </div>
+
+          <div class="outputs-badges">
+            <div class="badge-soft">
+              <span>🪟</span>
+              <strong>Windows</strong> → Chrome / Firefox (latest-style)</strong>
+            </div>
+            <div class="badge-soft">
+              <span>📱</span>
+              <strong>Android</strong> → Chrome / Firefox Mobile (brands mix)</strong>
+            </div>
+            <div class="badge-soft">
+              <span>🍎</span>
+              <strong>iOS</strong> → Safari / Chrome iOS</strong>
+            </div>
+          </div>
+
+          <textarea id="output" placeholder="Mozilla/5.0 (Linux; Android 16.1; XQ-EC54 Build/270105) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.6860.42 Mobile Safari/537.36&#10;Mozilla/5.0 (...) ..."></textarea>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>
+        <span class="strong">Note:</span>
+        এগুলো realistic, কিন্তু simulated latest UA — আসল device fingerprint লুকাতে অন্য layer ব্যবহার করাই ভালো (proxy, rotation ইত্যাদি)।
+      </span>
+      <span>Built for single-file deploy: <strong>index.html</strong></span>
+    </footer>
+  </div>
+
+  <script>
+    // --- Core data (same as v3, just output trimmed) ---
+
+    const ANDROID_BRANDS = {
+      "Samsung": [
+        { model: "SM-S928B", name: "Galaxy S25 Ultra" },
+        { model: "SM-S926B", name: "Galaxy S25+" },
+        { model: "SM-S921B", name: "Galaxy S25" },
+        { model: "SM-S928N", name: "Galaxy S24 Ultra" },
+        { model: "SM-S921N", name: "Galaxy S24" },
+        { model: "SM-F956B", name: "Galaxy Z Fold6" },
+        { model: "SM-F741B", name: "Galaxy Z Flip6" },
+        { model: "SM-A556B", name: "Galaxy A55 5G" },
+        { model: "SM-A356E", name: "Galaxy A35 5G" },
+        { model: "SM-M346B", name: "Galaxy M34 5G" }
+      ],
+      "Motorola": [
+        { model: "XT2451-1", name: "Edge 50 Pro" },
+        { model: "XT2453-1", name: "Edge 50 Fusion" },
+        { model: "XT2307-1", name: "Edge 40" },
+        { model: "XT2417-2", name: "Moto G Power 5G (2025)" },
+        { model: "XT2331-3", name: "Moto G84 5G" }
+      ],
+      "Google": [
+        { model: "Pixel 10 Pro", name: "Pixel 10 Pro" },
+        { model: "Pixel 10", name: "Pixel 10" },
+        { model: "Pixel 9 Pro Fold", name: "Pixel 9 Pro Fold" },
+        { model: "Pixel 9 Pro", name: "Pixel 9 Pro" },
+        { model: "Pixel 8a", name: "Pixel 8a" }
+      ],
+      "OnePlus": [
+        { model: "CPH2609", name: "OnePlus 13R" },
+        { model: "CPH2611", name: "OnePlus 13" },
+        { model: "CPH2653", name: "OnePlus 13 Pro" },
+        { model: "CPH2593", name: "OnePlus 12R" },
+        { model: "CPH2573", name: "OnePlus 12" }
+      ],
+      "Xiaomi": [
+        { model: "23127PN0CG", name: "Xiaomi 15 Pro" },
+        { model: "23129PN0CG", name: "Xiaomi 15" },
+        { model: "24018PN300G", name: "Redmi Note 14 Pro 5G" },
+        { model: "24016PN0RG", name: "Redmi Note 14 5G" },
+        { model: "23090RA98G", name: "Poco F6 Pro" }
+      ],
+      "Sony": [
+        { model: "XQ-EC54", name: "Xperia 1 VII" },
+        { model: "XQ-EQ54", name: "Xperia 1 VI" },
+        { model: "XQ-BC54", name: "Xperia 5 VI" }
+      ],
+      "Vivo": [
+        { model: "V2403", name: "Vivo X200 Pro" },
+        { model: "V2402", name: "Vivo X200" },
+        { model: "V2364", name: "Vivo V50 5G" },
+        { model: "V2318", name: "iQOO 13" }
+      ],
+      "OPPO": [
+        { model: "PGEM10", name: "Find X8 Pro" },
+        { model: "PGEM20", name: "Find X8" },
+        { model: "CPH2607", name: "Reno 13 Pro 5G" },
+        { model: "CPH2625", name: "Reno 13 5G" }
+      ],
+      "Infinix": [
+        { model: "X6858", name: "NOTE 50" },
+        { model: "X6850", name: "NOTE 50 Pro" },
+        { model: "X6880", name: "NOTE 40 Pro" },
+        { model: "X6835B", name: "HOT 40" },
+        { model: "X6950", name: "ZERO 30 5G" }
+      ]
+    };
+
+    const ANDROID_VERSION = "16";
+    const ANDROID_WEBKIT = "537.36";
+
+    const IOS_DEVICES = [
+      { device: "iPhone17,3", name: "iPhone 17 Pro" },
+      { device: "iPhone17,2", name: "iPhone 17" },
+      { device: "iPhone16,1", name: "iPhone 16 Pro Max" },
+      { device: "iPhone16,2", name: "iPhone 16 Pro" },
+      { device: "iPhone16,3", name: "iPhone 16" },
+      { device: "iPad16,5", name: "iPad Pro 13-inch (M4)" }
+    ];
+
+    const IOS_MAJOR = 26;
+    const IOS_WEBKIT_BASE = 617;
+
+    const WINDOWS_VERSIONS = [
+      { token: "Windows NT 10.0; Win64; x64", label: "Windows 10 64-bit" },
+      { token: "Windows NT 11.0; Win64; x64", label: "Windows 11 64-bit" }
+    ];
+
+    const CHROME_MAJOR_MIN = 142;
+    const CHROME_MAJOR_MAX = 144;
+    const FIREFOX_MAJOR_MIN = 145;
+    const FIREFOX_MAJOR_MAX = 147;
+
+    function randChoice(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function randomChromeVersion() {
+      const major = randInt(CHROME_MAJOR_MIN, CHROME_MAJOR_MAX);
+      const build1 = randInt(6000, 7999);
+      const build2 = randInt(0, 200);
+      return `${major}.0.${build1}.${build2}`;
+    }
+
+    function randomFirefoxVersion() {
+      const major = randInt(FIREFOX_MAJOR_MIN, FIREFOX_MAJOR_MAX);
+      const minor = randInt(0, 2);
+      return `${major}.${minor}`;
+    }
+
+    function randomWebKitVersion(base) {
+      const minor = randInt(1, 40);
+      const patch = randInt(1, 20);
+      return `${base}.${minor}.${patch}`;
+    }
+
+    function randomBuildId() {
+      const year = randInt(26, 27);
+      const month = randInt(1, 12).toString().padStart(2, "0");
+      const day = randInt(1, 28).toString().padStart(2, "0");
+      return `${year}${month}${day}`;
+    }
+
+    function buildAndroidUA(browserPref) {
+      const brandNames = Object.keys(ANDROID_BRANDS);
+      const brand = randChoice(brandNames);
+      const device = randChoice(ANDROID_BRANDS[brand]);
+      const chromeVersion = randomChromeVersion();
+      const webkit = ANDROID_WEBKIT;
+      const androidMinor = randInt(0, 2);
+      const androidVersion = androidMinor === 0 ? ANDROID_VERSION : `${ANDROID_VERSION}.${androidMinor}`;
+      const buildId = randomBuildId();
+
+      const browser = (function () {
+        if (browserPref && browserPref !== "auto") return browserPref;
+        const r = Math.random();
+        if (r < 0.75) return "chrome";
+        if (r < 0.94) return "firefox";
+        return "chrome";
+      })();
+
+      if (browser === "firefox") {
+        const ffVersion = randomFirefoxVersion();
+        const ua = `Mozilla/5.0 (Android ${androidVersion}; Mobile; rv:${ffVersion}) Gecko/20100101 Firefox/${ffVersion}`;
+        return {
+          platform: "Android",
+          brand,
+          deviceName: device.name,
+          browser: "Firefox Mobile",
+          ua
+        };
+      }
+
+      const ua = [
+        "Mozilla/5.0",
+        `(Linux; Android ${androidVersion}; ${device.model} Build/${buildId})`,
+        `AppleWebKit/${webkit} (KHTML, like Gecko)`,
+        `Chrome/${chromeVersion}`,
+        "Mobile",
+        "Safari/537.36"
+      ].join(" ");
+
+      return {
+        platform: "Android",
+        brand,
+        deviceName: device.name,
+        browser: "Chrome Mobile",
+        ua
+      };
+    }
+
+    function buildIosUA(browserPref) {
+      const device = randChoice(IOS_DEVICES);
+      const minor = randInt(0, 3);
+      const patch = randInt(0, 3);
+      const iosVersionHuman = `${IOS_MAJOR}.${minor}`;
+      const iosToken = `${IOS_MAJOR}_${minor}_${patch}`;
+      const webkitVersion = randomWebKitVersion(IOS_WEBKIT_BASE);
+
+      const browser = (function () {
+        if (browserPref && browserPref !== "auto") return browserPref;
+        const r = Math.random();
+        if (r < 0.7) return "safari";
+        return "chrome";
+      })();
+
+      if (browser === "chrome") {
+        const chromeVersion = randomChromeVersion();
+        const ua = `Mozilla/5.0 (iPhone; CPU iPhone OS ${iosToken} like Mac OS X) AppleWebKit/${webkitVersion} (KHTML, like Gecko) CriOS/${chromeVersion} Mobile/15E148 Safari/${webkitVersion}`;
+        return {
+          platform: "iOS",
+          deviceName: device.name,
+          browser: "Chrome iOS",
+          ua
+        };
+      }
+
+      const ua = `Mozilla/5.0 (iPhone; CPU iPhone OS ${iosToken} like Mac OS X) AppleWebKit/${webkitVersion} (KHTML, like Gecko) Version/${iosVersionHuman} Mobile/15E148 Safari/${webkitVersion}`;
+
+      return {
+        platform: "iOS",
+        deviceName: device.name,
+        browser: "Safari",
+        ua
+      };
+    }
+
+    function buildWindowsUA(browserPref) {
+      const os = randChoice(WINDOWS_VERSIONS);
+      const browser = (function () {
+        if (browserPref && browserPref !== "auto") return browserPref;
+        const r = Math.random();
+        if (r < 0.7) return "chrome";
+        return "firefox";
+      })();
+
+      if (browser === "firefox") {
+        const ffVersion = randomFirefoxVersion();
+        const ua = `Mozilla/5.0 (${os.token}; rv:${ffVersion}) Gecko/20100101 Firefox/${ffVersion}`;
+        return {
+          platform: "Windows",
+          osLabel: os.label,
+          browser: "Firefox",
+          ua
+        };
+      }
+
+      const chromeVersion = randomChromeVersion();
+      const ua = `Mozilla/5.0 (${os.token}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${chromeVersion} Safari/537.36`;
+      return {
+        platform: "Windows",
+        osLabel: os.label,
+        browser: "Chrome",
+        ua
+      };
+    }
+
+    function buildRandomUA(platform, browserPref) {
+      let p = platform;
+      if (p === "any") {
+        const r = Math.random();
+        if (r < 0.5) p = "android";
+        else if (r < 0.8) p = "windows";
+        else p = "ios";
+      }
+
+      if (p === "android") {
+        return buildAndroidUA(browserPref);
+      } else if (p === "ios") {
+        const pref = browserPref === "safari" ? "safari" : browserPref;
+        return buildIosUA(pref);
+      } else {
+        const safeBrowser =
+          browserPref === "safari" ? "chrome" : browserPref;
+        return buildWindowsUA(safeBrowser);
+      }
+    }
+
+    const platformSelect = document.getElementById("platform");
+    const browserSelect = document.getElementById("browser");
+    const countInput = document.getElementById("count");
+    const outputEl = document.getElementById("output");
+    const generateBtn = document.getElementById("generateBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const copyAllBtn = document.getElementById("copyAllBtn");
+    const copyJsonBtn = document.getElementById("copyJsonBtn");
+
+    function generate() {
+      let count = parseInt(countInput.value, 10);
+      if (isNaN(count) || count < 1) count = 1;
+      if (count > 100) count = 100;
+      countInput.value = count;
+
+      const platform = platformSelect.value;
+      const browser = browserSelect.value;
+
+      const list = [];
+      for (let i = 0; i < count; i++) {
+        list.push(buildRandomUA(platform, browser));
+      }
+
+      const lines = list.map((item) => item.ua);
+      outputEl.value = lines.join("\\n");
+      outputEl.dataset.json = JSON.stringify(list, null, 2);
+    }
+
+    function clearOutput() {
+      outputEl.value = "";
+      outputEl.removeAttribute("data-json");
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (err) {
+        console.error("Clipboard copy failed", err);
+        return false;
+      }
+    }
+
+    generateBtn.addEventListener("click", generate);
+    clearBtn.addEventListener("click", clearOutput);
+
+    copyAllBtn.addEventListener("click", async () => {
+      const text = outputEl.value.trim();
+      if (!text) return;
+      const ok = await copyText(text);
+      copyAllBtn.textContent = ok ? "✅ Copied!" : "⚠️ Could not copy";
+      setTimeout(() => {
+        copyAllBtn.innerHTML = "<span>📋</span>Copy all";
+      }, 1400);
+    });
+
+    copyJsonBtn.addEventListener("click", async () => {
+      const json = outputEl.dataset.json;
+      if (!json) return;
+      const ok = await copyText(json);
+      copyJsonBtn.textContent = ok ? "✅ JSON copied" : "⚠️ Could not copy";
+      setTimeout(() => {
+        copyJsonBtn.innerHTML = "<span>🧾</span>Copy as JSON";
+      }, 1400);
+    });
+
+    function maybeRegenerate() {
+      if (outputEl.value.trim()) {
+        generate();
+      }
+    }
+
+    platformSelect.addEventListener("change", maybeRegenerate);
+    browserSelect.addEventListener("change", maybeRegenerate);
+
+    generate();
+  </script>
+</body>
+</html>
